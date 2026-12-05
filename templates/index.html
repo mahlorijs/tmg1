@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon %}
+{% block content %}
+
+<section class="hero">
+  <div class="hero__bg" aria-hidden="true">
+    <span class="blob blob--a" data-parallax="0.18"></span>
+    <span class="blob blob--b" data-parallax="-0.12"></span>
+    <span class="grid-lines"></span>
+  </div>
+
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="eyebrow reveal">Accredited training since 2006</p>
+      <h1 class="hero__title">
+        <span class="sr-only">Accredited skills development that opens doors.</span>
+        <span class="typed" data-typed="Accredited skills development that opens doors." aria-hidden="true">Accredited skills development that opens doors.</span>
+      </h1>
+      <p class="lead reveal" style="--d:300ms">TMG Quality Services designs and delivers accredited learning programmes for SETAs, government departments, municipalities, private-sector employers, communities and individuals.</p>
+      <div class="hero__actions reveal" style="--d:420ms">
+        <a class="btn btn--primary btn--magnetic" href="{{ url_for('contact') }}">Request a proposal {{ icon('arrow') }}</a>
+        <a class="btn btn--ghost btn--magnetic" href="{{ url_for('programmes') }}">View programmes</a>
+      </div>
+    </div>
+
+    <div class="hero__visual" aria-hidden="true">
+      <div class="float-logo glass">
+        <img src="{{ url_for('static', filename='img/logo.png') }}" alt="" width="642" height="420">
+      </div>
+      <div class="chip chip--1 glass float-slow">{{ icon('award') }}<span><strong>ETDPS 1249</strong>Accredited provider</span></div>
+      <div class="chip chip--2 glass float-fast">{{ icon('users') }}<span><strong>2,700+</strong>Learners served</span></div>
+    </div>
+  </div>
+
+  <a class="scroll-cue" href="#stats" aria-label="Scroll to the highlights">
+    <span></span>
+  </a>
+</section>
+
+<section class="stats-band" id="stats" aria-label="TMG at a glance">
+  <div class="wrap stats glass">
+    {% for s in stats %}
+    <div class="stat reveal" style="--d:{{ loop.index0 * 120 }}ms">
+      <span class="stat__num" data-count="{{ s.value }}" data-suffix="{{ s.suffix }}"{% if s.plain %} data-plain="1"{% endif %}>{{ '{:,}'.format(s.value) if not s.plain else s.value }}{{ s.suffix }}</span>
+      <span class="stat__label">{{ s.label }}</span>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section welcome" aria-labelledby="welcome-title">
+  <div class="wrap welcome__grid">
+    <div class="welcome__text reveal">
+      <p class="eyebrow">Welcome from TMG</p>
+      <h2 id="welcome-title">Welcome to TMG Quality Services</h2>
+      <p>Watch the message, or read along. Select any line to jump to that point in the video.</p>
+      <p class="note">Sign language presenter and interpreter: [to be confirmed by TMG]. Script approved by: [to be confirmed by TMG].</p>
+      <ol class="transcript" aria-label="Video transcript">
+        {% for start, text in cues %}
+        <li><button type="button" data-time="{{ start }}"><span class="time">0:{{ '%02d' % start }}</span><span>{{ text }}</span></button></li>
+        {% endfor %}
+      </ol>
+    </div>
+
+    <div class="video-card reveal" style="--d:150ms">
+      <video id="welcome-video" muted playsinline controls preload="metadata"
+             poster="{{ url_for('static', filename='video/welcome-poster.jpg') }}"
+             title="Welcome message in South African Sign Language with written English interpretation">
+        <source src="{{ url_for('static', filename='video/welcome-sasl.mp4') }}" type="video/mp4">
+        <track kind="captions" srclang="en" label="English" src="{{ url_for('static', filename='video/welcome.vtt') }}" default>
+        Your browser cannot play this video. The transcript is listed beside it.
+      </video>
+      <button class="btn btn--small cc-toggle" id="cc-toggle" type="button" aria-pressed="true">{{ icon('cc') }} Captions</button>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="why" aria-labelledby="why-title">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="eyebrow">Why TMG</p>
+      <h2 id="why-title">Experienced, accredited and built around the learner</h2>
+      <p>We have delivered projects for SETAs, government departments, municipalities and the private sector, and we tailor each programme to the people it serves.</p>
+    </header>
+    <div class="grid grid--3">
+      {% for item in why %}
+      <div class="reveal" style="--d:{{ loop.index0 * 90 }}ms">
+        <article class="flip" tabindex="0" aria-label="{{ item.title }}. Tap, click or press Enter to read more.">
+          <div class="flip__inner">
+            <div class="flip__face flip__front glass">
+              <span class="icon-badge">{{ icon(item.icon) }}</span>
+              <h3>{{ item.title }}</h3>
+              <span class="flip__hint">Read more</span>
+            </div>
+            <div class="flip__face flip__back">
+              <h3>{{ item.title }}</h3>
+              <p>{{ item.text }}</p>
+              <a href="{{ url_for('about') }}">Read more about our approach {{ icon('arrow') }}</a>
+            </div>
+          </div>
+        </article>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section tint" aria-labelledby="steps-title">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="eyebrow">Delivery approach</p>
+      <h2 id="steps-title">Five steps from profile to certificate</h2>
+    </header>
+    <ol class="steps">
+      {% for title, text in steps %}
+      <li class="step reveal" style="--d:{{ loop.index0 * 110 }}ms">
+        <span class="step__num">{{ loop.index }}</span>
+        <h3>{{ title }}</h3>
+        <p>{{ text }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="highlights-title">
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="eyebrow">Recent work</p>
+      <h2 id="highlights-title">Projects that changed what learners can do</h2>
+      <p class="muted">Almost two decades of training for public and private organisations.</p>
+      <a class="btn btn--ghost btn--magnetic" href="{{ url_for('experience') }}">See our full track record {{ icon('arrow') }}</a>
+    </div>
+    <ul class="highlight-list">
+      {% for year, text in highlights %}
+      <li class="glass reveal" style="--d:{{ loop.index0 * 100 }}ms"><span class="year">{{ year }}</span><span>{{ text }}</span></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap reveal">
+    <div class="cta">
+      <h2>Join the organisations we have trained</h2>
+      <p>Tell us about your learners and goals, and we will show you how we have delivered similar work.</p>
+      <div class="hero__actions hero__actions--center">
+        <a class="btn btn--ghost btn--magnetic" href="{{ url_for('contact') }}">Request a proposal {{ icon('arrow') }}</a>
+        <a class="btn btn--outline btn--magnetic" href="{{ site.whatsapp_url }}" target="_blank" rel="noopener noreferrer">{{ icon('chat') }} WhatsApp us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

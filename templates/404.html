@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon %}
+{% block content %}
+<section class="page-hero page-hero--center">
+  <div class="wrap">
+    <p class="eyebrow reveal">Error 404</p>
+    <h1 class="reveal">This page could not be found</h1>
+    <p class="lead reveal" style="--d:150ms">The link may be out of date. Try one of the pages below, or contact us and we will help.</p>
+    <div class="hero__actions hero__actions--center reveal" style="--d:250ms">
+      <a class="btn btn--primary btn--magnetic" href="{{ url_for('index') }}">Back to home {{ icon('arrow') }}</a>
+      <a class="btn btn--ghost btn--magnetic" href="{{ url_for('contact') }}">Contact us</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

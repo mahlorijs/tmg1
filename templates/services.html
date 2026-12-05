@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon %}
+{% block content %}
+
+<section class="page-hero">
+  <div class="blob blob--b" data-parallax="0.12" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow reveal">Services</p>
+    <h1 class="reveal">Training delivery and project management</h1>
+    <p class="lead reveal" style="--d:150ms">From a single skills programme to a full qualification roll-out, we plan, deliver and report on training that meets your objectives.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap grid grid--2">
+    {% for card in cards %}
+    <div class="reveal" style="--d:{{ loop.index0 * 100 }}ms">
+      <article class="flip flip--tall" tabindex="0" aria-label="{{ card.title }}. Tap, click or press Enter to see what is included.">
+        <div class="flip__inner">
+          <div class="flip__face flip__front glass">
+            <span class="icon-badge">{{ icon(card.icon) }}</span>
+            <h3>{{ card.title }}</h3>
+            <p>{{ card.front }}</p>
+            <span class="flip__hint">See what is included</span>
+          </div>
+          <div class="flip__face flip__back">
+            <h3>{{ card.title }}</h3>
+            <ul class="check-list check-list--light">
+              {% for item in card.back %}<li>{{ icon('check') }}<span>{{ item }}</span></li>{% endfor %}
+            </ul>
+            <a href="{{ url_for('contact') }}">Ask about this service {{ icon('arrow') }}</a>
+          </div>
+        </div>
+      </article>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section tint">
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="eyebrow">Customised training</p>
+      <h2>Before a course starts, we profile the learners</h2>
+      <p>We adapt the material for the group. Clients can package different unit standards to meet individual or organisational needs, and the programme length follows the credits awarded.</p>
+      <a class="btn btn--primary btn--magnetic" href="{{ url_for('contact') }}">Ask about a customised programme {{ icon('arrow') }}</a>
+    </div>
+    <div class="reveal" style="--d:120ms">
+      <p class="eyebrow">Areas of expertise</p>
+      <ul class="expertise">
+        {% for item in expertise %}<li>{{ item }}</li>{% endfor %}
+      </ul>
+      <p class="muted">Our facilitators and project team members work across these areas.</p>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

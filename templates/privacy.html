@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow reveal">Legal</p>
+    <h1 class="reveal">Privacy notice</h1>
+    <p class="lead reveal" style="--d:150ms">How TMG Quality Services handles personal information in line with the Protection of Personal Information Act (POPIA).</p>
+    <p class="notice reveal" style="--d:220ms">Draft for review. TMG and a legal adviser must approve this notice before the site goes live. The Information Officer details are still to be confirmed.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap prose reveal">
+    <h2>What we collect</h2>
+    <p>When you send an enquiry through this website, we collect your name, organisation, email address, telephone number and the details of your enquiry. We do not ask for identity documents or learner records through the website.</p>
+
+    <h2>Why we use it</h2>
+    <p>We use these details only to respond to your enquiry and to prepare a proposal if you ask for one.</p>
+
+    <h2>Who we share it with</h2>
+    <p>We do not sell your information. We share it only where needed to respond to you, or where the law requires it.</p>
+
+    <h2>How long we keep it</h2>
+    <p>We keep enquiry details for as long as needed to respond and to meet our legal and record-keeping obligations.</p>
+
+    <h2>Your rights</h2>
+    <p>You may ask us what personal information we hold about you, ask us to correct it, or ask us to delete it. <a href="{{ url_for('contact') }}">Contact us</a> using the details on the contact page.</p>
+
+    <h2>Information Officer</h2>
+    <p>[Name and contact details to be confirmed by TMG.]</p>
+  </div>
+</section>
+
+{% endblock %}

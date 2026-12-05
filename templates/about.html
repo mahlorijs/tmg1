@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon %}
+{% block content %}
+
+<section class="page-hero">
+  <div class="blob blob--a" data-parallax="0.12" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow reveal">About TMG</p>
+    <h1 class="typed-title reveal">Building skills for lifelong learning</h1>
+    <p class="lead reveal" style="--d:150ms">TMG (Training, Management and General) Quality Services was founded in 2006 to provide innovative learning programmes at all levels.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="eyebrow">Our story</p>
+      <h2>We respond to the needs of large and small organisations, communities and individuals</h2>
+    </div>
+    <div class="reveal" style="--d:120ms">
+      <p>Our work covers credit-bearing skills programmes, full qualifications, learner profiling, customised learning materials, facilitation, assessment and moderation.</p>
+      <p>We also manage training programmes from roll-out through to reporting, so clients have one accountable partner from planning to certification.</p>
+      <ul class="fact-row">
+        <li class="glass"><strong>2006</strong>Founded</li>
+        <li class="glass"><strong>100%</strong>Black owned</li>
+        <li class="glass"><strong>ETDPS 1249</strong>Accreditation</li>
+        <li class="glass"><strong>2015/072422/07</strong>Registration</li>
+      </ul>
+      <p class="muted">Managing Member: Gazelle Muller</p>
+    </div>
+  </div>
+</section>
+
+<section class="section tint">
+  <div class="wrap grid grid--2">
+    <div class="reveal flip-wrap">
+      <div class="card card--navy">
+        <p class="eyebrow eyebrow--light">Vision</p>
+        <h3>Advancing excellence in skills development</h3>
+        <p>To contribute largely to the advancement of excellence in skills development and lifelong learning.</p>
+      </div>
+    </div>
+    <div class="reveal flip-wrap" style="--d:120ms">
+      <div class="card">
+        <p class="eyebrow">Mission</p>
+        <h3>What we commit to</h3>
+        <ul class="check-list">
+          <li>{{ icon('check') }}<span>Promote quality, excellence and loyalty in service delivery by setting and benchmarking standards.</span></li>
+          <li>{{ icon('check') }}<span>Contribute to sustainable skills growth through effective training.</span></li>
+          <li>{{ icon('check') }}<span>Be the established provider of choice for many stakeholders.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="eyebrow">Strategic objectives</p>
+      <h2>What guides our work</h2>
+    </header>
+    <ul class="objective-grid">
+      {% for item in objectives %}
+      <li class="reveal glass" style="--d:{{ (loop.index0 % 3) * 90 }}ms">
+        <span class="icon-badge">{{ icon('target') }}</span>
+        <span>{{ item }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section tint">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="eyebrow">Our values</p>
+      <h2>How we conduct ourselves</h2>
+    </header>
+    <ul class="value-chips">
+      {% for value in values %}
+      <li class="reveal">{{ icon('shield') }} {{ value }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap reveal">
+    <div class="cta">
+      <h2>Work with an accredited partner</h2>
+      <p>We would welcome the opportunity to discuss your training and skills development needs.</p>
+      <a class="btn btn--ghost btn--magnetic" href="{{ url_for('contact') }}">Contact us {{ icon('arrow') }}</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

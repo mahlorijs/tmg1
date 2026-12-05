@@ -1,0 +1,99 @@
+{% from "macros.html" import icon %}<!doctype html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }} | TMG Quality Services</title>
+  <meta name="description" content="{{ page.description }}">
+  <meta property="og:title" content="{{ page.title }} | TMG Quality Services">
+  <meta property="og:description" content="{{ page.description }}">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0f2a57">
+  <link rel="icon" href="{{ url_for('static', filename='img/logo.png') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="{{ page.body_class }}">
+
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <img class="loader__logo" src="{{ url_for('static', filename='img/logo.png') }}" alt="" width="128" height="84">
+      <div class="loader__bar"><span></span></div>
+    </div>
+  </div>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="wrap nav-wrap">
+      <a class="brand" href="{{ url_for('index') }}" aria-label="TMG Quality Services, home">
+        <img src="{{ url_for('static', filename='img/logo.png') }}" alt="" width="96" height="63">
+        <span>TMG Quality Services</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          {% for endpoint, label in nav %}
+          <li><a href="{{ url_for(endpoint) }}"{% if current == endpoint %} aria-current="page"{% endif %}>{{ label }}</a></li>
+          {% endfor %}
+        </ul>
+        <a class="btn btn--primary btn--magnetic nav-cta" href="{{ url_for('contact') }}">Request a proposal</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand brand--light" href="{{ url_for('index') }}">
+          <img src="{{ url_for('static', filename='img/logo.png') }}" alt="" width="96" height="63">
+          <span>TMG Quality Services</span>
+        </a>
+        <p class="footer-note">{{ site.full_name }}. Accredited under {{ site.accreditation }}, registration {{ site.registration }}.</p>
+      </div>
+      <div>
+        <h2 class="footer-title">Explore</h2>
+        <ul class="footer-links">
+          {% for endpoint, label in nav %}<li><a href="{{ url_for(endpoint) }}">{{ label }}</a></li>{% endfor %}
+          <li><a href="{{ url_for('privacy') }}">Privacy notice</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-title">Contact</h2>
+        <ul class="footer-links footer-links--plain">
+          <li><a href="tel:+27827117328">{{ site.phone }}</a></li>
+          <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+          <li>{{ site.address }}</li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-title">Follow TMG</h2>
+        <ul class="socials">
+          {% for name, url in socials %}
+          <li><a href="{{ url }}" target="_blank" rel="noopener noreferrer">{{ name }}<span class="sr-only"> (opens in a new tab)</span></a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+    <div class="wrap legal">
+      <span>&copy; {{ current_year }} TMG Quality Services. All rights reserved.</span>
+      <a href="{{ url_for('privacy') }}">Privacy notice</a>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="{{ site.whatsapp_url }}" target="_blank" rel="noopener noreferrer" aria-label="Chat with TMG on WhatsApp">
+    {{ icon('chat') }}<span>Chat with us</span>
+  </a>
+
+  <button class="to-top" type="button" aria-label="Back to top">{{ icon('up') }}</button>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+</body>
+</html>

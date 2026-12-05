@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon %}
+{% block content %}
+
+<section class="page-hero">
+  <div class="blob blob--b" data-parallax="0.12" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow reveal">Contact</p>
+    <h1 class="reveal">Let us discuss your training needs</h1>
+    <p class="lead reveal" style="--d:150ms">Send an enquiry, call us or message us on WhatsApp. We respond to every enquiry.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap contact-grid">
+
+    <aside class="contact-side reveal">
+      <div class="card">
+        <h2 class="card__title">Contact details</h2>
+        <p class="muted">Managing Member: Gazelle Muller</p>
+        <ul class="contact-list">
+          <li>{{ icon('phone') }}<span><strong>Mobile</strong><a href="tel:+27827117328">{{ site.phone }}</a></span></li>
+          <li>{{ icon('chat') }}<span><strong>WhatsApp</strong><a href="{{ site.whatsapp_url }}" target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a></span></li>
+          <li>{{ icon('mail') }}<span><strong>Email</strong><a href="mailto:{{ site.email }}">{{ site.email }}</a></span></li>
+          <li>{{ icon('pin') }}<span><strong>Address</strong>{{ site.address }}</span></li>
+        </ul>
+        <a class="btn btn--whatsapp btn--magnetic" href="{{ site.whatsapp_url }}" target="_blank" rel="noopener noreferrer">{{ icon('chat') }} Chat on WhatsApp</a>
+        <div class="map">
+          <iframe title="Map of TMG Quality Services, Paulshof, Johannesburg" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                  src="https://www.google.com/maps?q=Stoney+Ridge+Office+Park+Paulshof+Johannesburg&amp;output=embed"></iframe>
+        </div>
+      </div>
+    </aside>
+
+    <div class="card form-card reveal" style="--d:120ms">
+      <h2 class="card__title">Send an enquiry</h2>
+      <p class="muted">Fields marked * are required.</p>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+        <div class="alert alert--{{ category }}" role="{{ 'status' if category == 'success' else 'alert' }}">{{ message }}</div>
+        {% endfor %}
+      {% endwith %}
+
+      <form class="form" method="post" action="{{ url_for('contact') }}">
+        <div class="hp" aria-hidden="true">
+          <label>Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+
+        <div class="form-grid">
+          <div class="field{% if errors.name %} field--error{% endif %}">
+            <label for="name">Full name *</label>
+            <input id="name" name="name" type="text" required maxlength="120" autocomplete="name" value="{{ values.name }}" {% if errors.name %}aria-invalid="true" aria-describedby="name-err"{% endif %}>
+            {% if errors.name %}<p class="error" id="name-err">{{ errors.name }}</p>{% endif %}
+          </div>
+          <div class="field{% if errors.organisation %} field--error{% endif %}">
+            <label for="organisation">Organisation</label>
+            <input id="organisation" name="organisation" type="text" maxlength="120" autocomplete="organization" value="{{ values.organisation }}">
+            {% if errors.organisation %}<p class="error">{{ errors.organisation }}</p>{% endif %}
+          </div>
+          <div class="field{% if errors.email %} field--error{% endif %}">
+            <label for="email">Email *</label>
+            <input id="email" name="email" type="email" required maxlength="254" autocomplete="email" value="{{ values.email }}" {% if errors.email %}aria-invalid="true" aria-describedby="email-err"{% endif %}>
+            {% if errors.email %}<p class="error" id="email-err">{{ errors.email }}</p>{% endif %}
+          </div>
+          <div class="field{% if errors.phone %} field--error{% endif %}">
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" maxlength="20" autocomplete="tel" value="{{ values.phone }}">
+            {% if errors.phone %}<p class="error">{{ errors.phone }}</p>{% endif %}
+          </div>
+        </div>
+
+        <div class="field{% if errors.need %} field--error{% endif %}">
+          <label for="need">What do you need? *</label>
+          <select id="need" name="need" required>
+            <option value="">Please choose</option>
+            {% for option in needs %}
+            <option value="{{ option }}"{% if values.need == option %} selected{% endif %}>{{ option }}</option>
+            {% endfor %}
+          </select>
+          {% if errors.need %}<p class="error">{{ errors.need }}</p>{% endif %}
+        </div>
+
+        <div class="field{% if errors.details %} field--error{% endif %}">
+          <label for="details">Details *</label>
+          <textarea id="details" name="details" rows="5" required minlength="10" maxlength="2000">{{ values.details }}</textarea>
+          {% if errors.details %}<p class="error">{{ errors.details }}</p>{% endif %}
+        </div>
+
+        <div class="field field--check{% if errors.consent %} field--error{% endif %}">
+          <label><input type="checkbox" name="consent" value="yes" required{% if consent %} checked{% endif %}>
+            <span>I agree that TMG may use my details to respond to this enquiry. See the <a href="{{ url_for('privacy') }}">privacy notice</a>.</span></label>
+          {% if errors.consent %}<p class="error">{{ errors.consent }}</p>{% endif %}
+        </div>
+
+        <button class="btn btn--primary btn--magnetic submit-btn" type="submit">Send enquiry {{ icon('arrow') }}</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

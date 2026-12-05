@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon %}
+{% block content %}
+
+<section class="page-hero">
+  <div class="blob blob--a" data-parallax="0.12" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow reveal">Gallery</p>
+    <h1 class="reveal">Learning in focus</h1>
+    <p class="lead reveal" style="--d:150ms">A look at the kinds of sessions we run: classrooms, facilitation, graduations, Sign Language, community learning and assessment.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="filters reveal" role="group" aria-label="Filter the gallery">
+      {% for key, label in filters %}
+      <button class="filter" type="button" data-filter="{{ key }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ label }}</button>
+      {% endfor %}
+    </div>
+
+    <div class="gallery-grid">
+      {% for tile in tiles %}
+      <figure class="tile reveal" data-cat="{{ tile.cat }}" style="--d:{{ (loop.index0 % 3) * 90 }}ms">
+        <div class="tile__media tile__media--{{ tile.tone }}" aria-hidden="true">
+          {{ icon(tile.icon) }}
+        </div>
+        <span class="tile__tag">{{ tile.cat|capitalize }}</span>
+        <figcaption class="tile__overlay">
+          <strong>{{ tile.label }}</strong>
+          <span>Photo to come</span>
+        </figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+
+    <p class="muted gallery-note reveal">Photographs will be added once TMG supplies approved images with the consent of everyone shown.</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap reveal">
+    <div class="cta">
+      <h2>Visit our office</h2>
+      <p>{{ site.address }}</p>
+      <a class="btn btn--ghost btn--magnetic" href="{{ url_for('contact') }}">Plan a visit or enquire {{ icon('arrow') }}</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

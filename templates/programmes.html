@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon %}
+{% block content %}
+
+<section class="page-hero">
+  <div class="blob blob--a" data-parallax="0.12" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow reveal">Programmes</p>
+    <h1 class="reveal">Skills programmes and full qualifications</h1>
+    <p class="lead reveal" style="--d:150ms">Credit-bearing programmes aligned to registered unit standards and qualifications, with results uploaded to the relevant ETQA database.</p>
+    <p class="notice reveal" style="--d:220ms">{{ icon('clock') }} Programme availability, current accreditation scope and delivery dates are confirmed when you make an enquiry. Please contact us before planning around this list.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="eyebrow">Skills programmes</p>
+      <h2>Short programmes</h2>
+      <p>Course duration is determined by the number of credits awarded. Unit standards can be packaged to suit your organisation.</p>
+    </header>
+    <div class="table-wrap reveal">
+      <table>
+        <caption class="sr-only">Short skills programmes with duration and credits</caption>
+        <thead><tr><th scope="col">Programme</th><th scope="col">Duration</th><th scope="col">Credits</th></tr></thead>
+        <tbody>
+          {% for name, duration, credits in skills %}
+          <tr>
+            <td data-label="Programme">{{ name }}</td>
+            <td data-label="Duration">{{ duration }}</td>
+            <td data-label="Credits">{{ credits }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section tint">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="eyebrow">Full qualifications</p>
+      <h2>Qualifications</h2>
+      <p>We plan and roll out full qualifications for employed and unemployed learners across sectors and levels. Credits are awarded at the end of each phase.</p>
+    </header>
+    <div class="table-wrap reveal">
+      <table>
+        <caption class="sr-only">Full qualifications with NQF level, credits and duration</caption>
+        <thead><tr><th scope="col">Qualification</th><th scope="col">NQF level</th><th scope="col">Credits</th><th scope="col">Duration</th></tr></thead>
+        <tbody>
+          {% for name, nqf, credits, duration in quals %}
+          <tr>
+            <td data-label="Qualification">{{ name }}</td>
+            <td data-label="NQF level">{{ nqf }}</td>
+            <td data-label="Credits">{{ credits }}</td>
+            <td data-label="Duration">{{ duration }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap reveal">
+    <div class="cta">
+      <h2>Need a programme that is not listed?</h2>
+      <p>We can package unit standards into a customised programme for your learners.</p>
+      <a class="btn btn--ghost btn--magnetic" href="{{ url_for('contact') }}">Make an enquiry {{ icon('arrow') }}</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

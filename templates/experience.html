@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon %}
+{% block content %}
+
+<section class="page-hero">
+  <div class="blob blob--b" data-parallax="0.12" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow reveal">Experience</p>
+    <h1 class="reveal">Our track record</h1>
+    <p class="lead reveal" style="--d:150ms">Almost two decades of training projects for public and private organisations, and more than 2,700 learners on our client list.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="eyebrow">Milestones</p>
+      <h2>Our journey</h2>
+    </div>
+    <ol class="timeline">
+      {% for year, text in milestones %}
+      <li class="tl-item reveal" style="--d:{{ loop.index0 * 90 }}ms">
+        <span class="tl-year">{{ year }}</span>
+        <p>{{ text }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section tint">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="eyebrow">Project highlights</p>
+      <h2>Learners by service area</h2>
+    </header>
+    <div class="table-wrap reveal">
+      <table>
+        <caption class="sr-only">Delivery summary by service area</caption>
+        <thead><tr><th scope="col">Service area</th><th scope="col">Projects</th><th scope="col">Learners</th></tr></thead>
+        <tbody>
+          {% for area, projects, learners in areas %}
+          <tr>
+            <td data-label="Service area">{{ area }}</td>
+            <td data-label="Projects">{{ projects }}</td>
+            <td data-label="Learners">{{ '{:,}'.format(learners) }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="eyebrow">Selected projects</p>
+      <h2>Projects we have delivered</h2>
+    </header>
+    <div class="carousel reveal" data-carousel role="group" aria-roledescription="carousel" aria-label="Project highlights">
+      <div class="carousel__viewport">
+        <div class="carousel__track">
+          {% for year, text in highlights %}
+          <div class="slide" role="group" aria-roledescription="slide" aria-label="{{ loop.index }} of {{ highlights|length }}">
+            <span class="year">{{ year }}</span>
+            <p class="slide__text">{{ text }}</p>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="carousel__controls">
+        <button class="arrow" type="button" data-prev aria-label="Previous project">{{ icon('left') }}</button>
+        <div class="dots" role="tablist" aria-label="Choose a project">
+          {% for year, text in highlights %}
+          <button class="dot" type="button" role="tab" aria-label="Project {{ loop.index }}" aria-selected="{{ 'true' if loop.first else 'false' }}"></button>
+          {% endfor %}
+        </div>
+        <button class="arrow" type="button" data-next aria-label="Next project">{{ icon('right') }}</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tint">
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="eyebrow">Specialist focus</p>
+      <h2>South African Sign Language (SASL)</h2>
+      <p>TMG has delivered Sign Language training for SASSETA, the South African Police Service and the Department of Education (Mpumalanga).</p>
+      <p>With SASL recognised as South Africa's twelfth official language, we combine this experience with facilitation, assessment and inclusive education expertise.</p>
+      <a class="btn btn--primary btn--magnetic" href="{{ url_for('contact') }}">Discuss a Sign Language programme {{ icon('arrow') }}</a>
+    </div>
+    <div class="glass big-stat reveal" style="--d:120ms">
+      <span class="big-stat__num" data-count="840" data-suffix="">840</span>
+      <span>learners trained in Sign Language projects</span>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="eyebrow">Partners and clients</p>
+      <h2>Organisations we have worked with</h2>
+      <p>Names are taken from our company profile. Logos will be added once TMG supplies the logo files and written permission to use them.</p>
+    </header>
+    <ul class="partner-grid">
+      {% for name in partners %}
+      <li class="partner reveal" style="--d:{{ (loop.index0 % 4) * 80 }}ms">{{ name }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap reveal">
+    <div class="cta">
+      <h2>Join the organisations we have trained</h2>
+      <p>Tell us about your learners and goals, and we will show you how we have delivered similar work.</p>
+      <a class="btn btn--ghost btn--magnetic" href="{{ url_for('contact') }}">Request a proposal {{ icon('arrow') }}</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
